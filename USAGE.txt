@@ -1,0 +1,114 @@
+Re-Instancing the DB
+1. Run Main in Database.py - NOTE: This deletes all data in the DB including stock entries, not just returns.
+
+
+To add a stock that's not yet in the DB, go to s StockEntry.py and use stock_entry
+
+To update returns data for all stocks and portfolios, first, ensure all desired CSV files are in Returns folder
+and in the list of csv file names, then run StockEntry.py
+
+To add a portfolio that's not yet in the DB, go to portfolio entry. Create the list of whatever the desired
+stocks are, then assign a portfolio code and a name and weights for the holdings. 
+
+PCA.py has two main yields. The first is the eigenvectors and values of a PCA analysis on either
+returns or CAPM residuals data. The second is a summary of that PCA with things like the contribution factor
+towards alpha, beta, etc. Contains some other info too. 
+
+AnalysePortfolio.py proivdes performance summary metrics like Sharpe, CAGR, etc. This file may be 
+combined with MonteCarlos.py one day. 
+
+MonteCarlos.py is for running and visualising MonteCarlos simulations of different portfolios. 
+Currently, it is not updated to take in holdings weights. Additionally, it uses incorrect variance
+mathematics (not the quadratic form wTSw)
+
+Strategy.py currently optimises a portfolio's sharpe with respect to its holdings allocations given
+some constraints. One day this file will contain better alpha estimations than the noisy CAPM 
+
+
+DOWNLOADING DATA
+1. Go to https://au.investing.com/indices/aus-200-historical-data
+2. Search for stock and select Historical data
+3. Choose monthly, and then the desired date range - NOTE: all dates must be the 1st day of each monthly
+4. Download as csv
+5. Move into correct folder and rename to [code].csv
+6. Add this code to the list in DataEntry.py
+7. Run functions to add as a asset, and then do return data, and then do regression vals
+
+
+04/02/2026 - REFLECTION AND IMPROVEMENTS
+* What was it at the end of June 
+- Monthly data
+- Great database structure for saving returns and portfolio data
+- CAPM Regression + Monte Carlos Simulator
+- No out-of-sample testing
+= Basic tools to create solid on-market portfolios to hold over long periods of time
+
+
+* What it is now:
+- Monthly data
+- Great database structure for saving returns and portfolio data
+- CAPM Regression + PCA structural insights like Alpha & Beta contributions 
+and orthogonality + Monte Carlos Simulator
+- Sharpe Holdings Optimiser & Performance Summary Metrics
+- No out-of-sample testing
+= Great tools to create strong on-market portfolios to hold over long periods of time
+
+
+* What I wish it was:
+- Daily Data (because PCA can be used to cut noise, 
+meaning it would probably be more structured than monthly data)
+- Great database structure for saving returns and portfolio data
+- Enhanced portfolio saving with added clolumn for relative holdings allocations
+- CAPM Regression + PCA Structural insights like Alpha & Beta contributions 
+and orthogonality + Monte Carlos Simulator
+- State-space CAPM
+- Sharpe Holdings Optimiser & Performance Summary Metrics
+- Alpha Estimation Tools like time series based on CAPM residuals-PCA factors and factor-based AI like ANN
+and gradient boosting because these methods outshine the CAPM alpha (CAPM alpha is typically market driven anyway)
+- Walk-forward out-of-sample Testing
+- Automated Data Ingestion & Scraping
+- Transaction Cost modelling
+- Stress Testing
+= Excellent tools to create strong on-market or off-market portfolios. Statistical Arbitrage and 
+Factor-Based methods available. 
+
+
+* Implementation Buckets:
+- Daily Data + Walk Forward out-of-sample testing + Automated Data Ingestion 
+    (also add relative weights column to portfolio content)
+- State-space CAPM + Regime Models + Walking Performance Metrics (with visualisation)
+- Alpha Estimation Tools: Time Series, ANN + Strategy Formulation & Testing + Transaction Modelling
+- Stress Testing
+
+# Feb Zach's reminders for future Zach:
+- Haven't tested stockentry and portfolio entry since the code cleanup. Should be fine. 
+- 
+
+
+
+STATE-SPACE (superset)
+│
+├── Linear Gaussian (Kalman)
+│   ├── ARMA / ARIMA
+│   ├── VAR / VARMA
+│   ├── Dynamic regression
+│   ├── Structural time-series
+│   └── Dynamic factor models
+│
+├── Nonlinear state-space
+│   ├── NARMA
+│   ├── TAR / STAR
+│   ├── Nonlinear regression
+│   └── Regime-switching
+│
+├── Stochastic volatility
+│
+├── GARCH family (nonlinear)
+│
+├── Hidden Markov Models
+│
+├── Particle-filter models
+│
+├── Continuous-time SDE models
+│
+└── Machine-learning state-space
